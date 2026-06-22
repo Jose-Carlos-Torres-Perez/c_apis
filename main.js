@@ -53,14 +53,16 @@ fetch('http://localhost:8000/api/sesion',opciones)
 
 const verllave=document.getElementById('verllave').addEventListener('click',function(){
     const llave =localStorage.getItem('llave');
+    const etiketa=document.getElementById('llave');
+    etiketa.innerText=llave;
     
     
             
             const contenedor=document.getElementById('contenedor')
             const lista=document.createElement('ul')
-            const elemento=document.createElement('li')
+            
             contenedor.innerHTML='';
-            contenedor.appendChild(lista)
+           
 
              const empleados={
         method:'GET',
@@ -73,14 +75,25 @@ const verllave=document.getElementById('verllave').addEventListener('click',func
  
      fetch('http://localhost:8000/api/empleados',empleados)
     .then(resEmpleado=>resEmpleado.json())
-    .then(dataEmpleado=>{console.log("los empleados :",dataEmpleado);
-
-        dataEmpleado.forEach(jk=> {
-           const elemento=document.createElement('li')
-           elemento.innerText=jk.nombres
-           lista.appendChild(elemento) 
-            
-        });
+    .then(dataEmpleado=>{console.log(dataEmpleado);
+        console.log(typeof dataEmpleado);
+        console.log(Array.isArray(dataEmpleado));
+        if(dataEmpleado===null){
+            console.log('ápague y vamonos')
+        }
+        else{
+            console.log('no se que es lo que pasa')
+        }
+       dataEmpleado.data.forEach(element => {
+        console.log(element.id)
+        
+       });
+        
+        
+      
+       
+       
+        
     })
     .catch(error => {
                 console.log("ERROR EMPLEADOS:", error);
